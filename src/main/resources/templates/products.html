@@ -1,0 +1,166 @@
+ <!--    <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inventory Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; color: white; }
+        .btn-add { background-color: #2196F3; margin-bottom: 20px; display: inline-block; }
+        .btn-edit { background-color: #ff9800; }
+        .btn-delete { background-color: #f44336; }
+    </style>
+</head>
+<body>
+    <h1>Product Inventory</h1>
+    <a th:href="@{/products/add}" class="btn btn-add">Add New Product</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.productId}"></td>
+                <td th:text="${product.productName}"></td>
+                <td th:text="${product.category}"></td>
+                <td th:text="${product.price}"></td>
+                <td th:text="${product.quantity}"></td>
+                <td th:text="${product.status}"></td>
+                <td>
+                    <a th:href="@{/products/edit/{id}(id=${product.productId})}" class="btn btn-edit">Edit</a>
+                    <a th:href="@{/products/delete/{id}(id=${product.productId})}" class="btn btn-delete" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>   -->
+
+
+
+
+<!--
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inventory Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between">
+                <h2>Product Inventory</h2>
+                <a th:href="@{/products/add}" class="btn btn-light">Add New Product</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="product : ${products}">
+                            <td th:text="${product.productId}"></td>
+                            <td th:text="${product.productName}" class="fw-bold"></td>
+                            <td th:text="${product.category}"></td>
+                            <td>
+                                <span th:text="${product.quantity}" 
+                                      th:class="${product.quantity < 5} ? 'badge bg-danger' : 'badge bg-success'">
+                                </span>
+                            </td>
+                            <td th:text="${product.price}"></td>
+                            <td>
+                                <a th:href="@{/stock/add/{id}(id=${product.productId})}" class="btn btn-sm btn-outline-info">Stock Update</a>
+                                <a th:href="@{/products/edit/{id}(id=${product.productId})}" class="btn btn-sm btn-warning">Edit</a>
+                                <a th:href="@{/products/delete/{id}(id=${product.productId})}" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+-->
+
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inventory Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h2>Product Inventory</h2>
+                <a th:href="@{/products/add}" class="btn btn-light">Add New Product</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th> <!-- Sequence number -->
+                            <th>ID</th> <!-- Actual productId -->
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="product, iterStat : ${products}">
+                            <!-- Sequence number -->
+                            <td th:text="${iterStat.index + 1}"></td>
+                            <!-- Actual productId from DB -->
+                            <td th:text="${product.productId}"></td>
+                            
+                            <td th:text="${product.productName}" class="fw-bold"></td>
+                            <td th:text="${product.category}"></td>
+                            <td>
+                                <span th:text="${product.quantity}" 
+                                      th:class="${product.quantity < 5} ? 'badge bg-danger' : 'badge bg-success'">
+                                </span>
+                            </td>
+                            <td th:text="${product.price}"></td>
+                            <td>
+                                <a th:href="@{/stock/add/{id}(id=${product.productId})}" class="btn btn-sm btn-outline-info">Stock Update</a>
+                                <a th:href="@{/products/edit/{id}(id=${product.productId})}" class="btn btn-sm btn-warning">Edit</a>
+                                <a th:href="@{/products/delete/{id}(id=${product.productId})}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inventory Management - Product Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        form { max-width: 400px; margin: auto; }
+        label { display: block; margin: 10px 0 5px; }
+        input { width: 100%; padding: 8px; margin-bottom: 15px; border-radius: 4px; border: 1px solid #ccc; }
+        button { background-color: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        a { display: inline-block; margin-top: 10px; color: #2196F3; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<h1 th:text="${product.productId == 0} ? 'Add Product' : 'Edit Product'"></h1>
+
+<form th:action="@{/products/save}" th:object="${product}" method="post">
+    <input type="hidden" th:field="*{productId}" />
+    
+    <label>Name:</label>
+    <input type="text" th:field="*{productName}" required />
+
+    <label>Category:</label>
+    <input type="text" th:field="*{category}" />
+
+    <label>Price:</label>
+    <input type="number" th:field="*{price}" step="0.01" required />
+
+    <label>Quantity:</label>
+    <input type="number" th:field="*{quantity}" required />
+
+    <label>Status:</label>
+    <input type="text" th:field="*{status}" />
+
+    <button type="submit">Save</button>
+</form>
+
+<a th:href="@{/products}">Back to Product List</a>
+
+</body>
+</html>
